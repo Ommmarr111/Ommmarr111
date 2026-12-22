@@ -2,7 +2,7 @@
 
 **Backend Engineer (.NET) · ECE Senior**
 
-I build backend systems with **C#, .NET, and ASP.NET Core Web API** where correctness isn't optional — focusing on transactional consistency, concurrency control, token security, caching strategies, and clean API evolution. I design around invariants first, choose mechanisms second, and document real trade-offs directly in my repositories.
+I build backend systems with **C#, .NET, and ASP.NET Core Web API** where correctness and reliability aren't optional — focusing on high-throughput pipelines, event-driven messaging, transactional consistency, concurrency control, caching, and resilience under failure. I design around invariants first, choose mechanisms second, and benchmark real trade-offs directly in my repositories.
 
 [Portfolio](https://omarahmed-beta.vercel.app/) · [LinkedIn](https://linkedin.com/in/omarahmed111) · [Email](mailto:ommmarr111@gmail.com)
 
@@ -10,20 +10,29 @@ I build backend systems with **C#, .NET, and ASP.NET Core Web API** where correc
 
 ### Selected Work
 
+#### [Real-Time Fleet Tracking Backend](https://github.com/Ommmarr111/fleet-tracking)
+*High-throughput `.NET 10` ingestion and real-time WebSocket fan-out backend built with PostgreSQL, Redis, and SignalR.*
+- **Ingestion & Backpressure:** Decoupled two-channel pipeline using bounded `System.Threading.Channels` and binary bulk writes into daily partitioned PostgreSQL tables — sustaining `500 req/s` at `2.43 ms p95` (`0%` errors) and absorbing `20,000 points/s` bursts with `0%` data loss via retryable `503` backpressure.
+- **Fault Tolerance & Exactly-Once History:** Transactional batch claiming guarantees duplicate-free persistence; a `100 ms` timeout and fail-fast circuit breaker around Redis keep ingest latency at `2.22 ms p95` with zero lost points during a 20-second Redis outage.
+- **Real-Time Fan-Out:** SignalR with a Redis backplane, `500 ms` group coalescing (`479 ms p95` across 50 clients), gap-free reconnect snapshots (`<=50 ms`, `0/200` stale vehicles), and 57 container-backed integration tests.
+
+#### [Event-Driven Notification Gateway](https://github.com/Ommmarr111/notification-gateway)
+*Reliable multi-channel notification platform (Email, SMS, Push, Webhooks) built with `.NET 10`, PostgreSQL, RabbitMQ, and Redis.*
+- **Guaranteed Delivery:** Uses Clean Architecture, DDD, the Transactional Outbox pattern (`FOR UPDATE SKIP LOCKED` relay to RabbitMQ), and Redis idempotency keys to prevent lost or duplicated messages.
+- **Resilience & Observability:** Per-provider Polly retries and circuit breakers, Redis rate limiting, Dead-Letter Queue (DLQ) replay endpoints, and end-to-end OpenTelemetry distributed tracing verified with Testcontainers and chaos load tooling.
+
 #### [Gym Management System](https://github.com/Ommmarr111/Gym-Management-System)
-*Production-grade ASP.NET Core 9 Web API for managing gyms, memberships, subscriptions, payments, and attendance.*
+*Production-grade `.NET 9` Web API for managing gyms, memberships, subscriptions, payments, and attendance.*
 - **Concurrency & Auth:** Enforces capacity limits under `SERIALIZABLE` isolation; executes refresh-token rotation as a single atomic conditional update with hashed token storage, reuse detection, and full session revocation.
-- **Caching & Resilience:** Implements `Cache-Aside` with explicit write-path invalidation (dropping cold reads from `>100 ms` to single-digit ms), graceful fallback when Redis is unavailable, idempotent Hangfire jobs, and separated `liveness`/`readiness` health checks.
-- **API Evolution:** Serves `v1` and `v2` contracts side by side to evolve response schemas without breaking consumers.
+- **Caching & API Evolution:** Implements `Cache-Aside` with explicit write-path invalidation (dropping cold reads from `>100 ms` to single-digit ms), graceful Redis fallback, Hangfire jobs, and side-by-side `v1`/`v2` API versioning.
 
-#### [Event Seat Booking](https://github.com/Ommmarr111/EventSeatBooking)
-*Tactical Domain-Driven Design reservation model focused on strict domain invariants.*
-- **Rich Domain Model:** Aggregates enforce invariants through explicit behavior methods rather than public setters, paired with owned EF Core value objects and a Domain Service coordinating cross-aggregate rules.
-- **Event Consistency:** Emits domain events strictly on valid state transitions.
+---
 
-#### [Forge CLI](https://github.com/Ommmarr111/ForgeCli)
-*Interactive global .NET CLI tool for backend developer velocity.*
-- Scaffolds Clean Architecture Web API solution skeletons and generates consistent per-entity boilerplate (Entities, EF Configs, DTOs, and Controllers) out of the box.
+### Open Source & Tools
+
+- **[ThreeMammals/Ocelot — PR #2414 (Merged)](https://github.com/ThreeMammals/Ocelot/pull/2414)** — Diagnosed and fixed a bug where `ConfigurationBinder` silently dropped URL-shaped `RouteClaimsRequirement` keys using `IPostConfigureOptions<FileConfiguration>`, adding regression tests.
+- **[Event Seat Booking](https://github.com/Ommmarr111/EventSeatBooking)** — Tactical DDD reservation model enforcing strict aggregate invariants, cross-aggregate Domain Services, and success-only domain events.
+- **[Forge CLI](https://github.com/Ommmarr111/ForgeCli)** — Global `.NET` CLI tool that scaffolds Clean Architecture Web API solutions and per-entity starter files.
 
 ---
 
@@ -31,11 +40,11 @@ I build backend systems with **C#, .NET, and ASP.NET Core Web API** where correc
 
 | Layer | Technologies & Practices |
 | :--- | :--- |
-| **Runtime & APIs** | `C#` · `.NET 9` · `ASP.NET Core Web API` · `REST` · `SignalR` · `API Versioning` · `FluentValidation` |
-| **Data & Caching** | `SQL Server` · `Entity Framework Core` · `Redis` (`Cache-Aside`) |
-| **Architecture** | `Clean Architecture` · `Domain-Driven Design (DDD)` · `Repository & Unit of Work` · `Dependency Injection` |
-| **Auth & Operations** | `JWT & Refresh Token Rotation` · `Hangfire` · `Serilog` · `Rate Limiting` · `Health Checks` |
-| **Testing & Tooling** | `xUnit` · `Moq` · `Docker` · `Git` · `Linux` · `Postman` |
+| **Runtime & APIs** | `C#` · `.NET 10 / 9` · `ASP.NET Core Web API` · `REST` · `SignalR` · `API Versioning` |
+| **Data & Caching** | `PostgreSQL` · `SQL Server` · `Entity Framework Core` · `Redis` (`Caching`, `Pub/Sub Backplane`, `Rate Limiting`) |
+| **Messaging & Resilience** | `RabbitMQ` · `Transactional Outbox` · `Idempotency` · `Retries & Circuit Breakers (Polly)` · `Backpressure` · `Hangfire` |
+| **Architecture & Security** | `Clean Architecture` · `Domain-Driven Design (DDD)` · `JWT & Refresh Token Rotation` · `RBAC` · `Concurrency & Isolation Levels` |
+| **Testing & Operations** | `xUnit` · `Testcontainers` · `OpenTelemetry` · `Serilog` · `Load Testing` · `Docker` · `GitHub Actions` · `Linux` |
 
 ---
 
