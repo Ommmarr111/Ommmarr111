@@ -8,15 +8,9 @@
 
 </div>
 
-## 👋 About me
+I work on backend systems in **C# and ASP.NET Core**, mainly concurrency, messaging and failure handling. Electronics & Communication Engineering, Fayoum University, class of 2027. Available for backend roles and internships.
 
-I build backend systems in **C# and ASP.NET Core** that stay correct under concurrent requests, retries and outages. I test them by breaking things on purpose, and publish the results.
-
-- 🎓 Electronics & Communication Engineering senior at Fayoum University, graduating June 2027
-- 🔭 Leading the back end of **PathLens**, my graduation project
-- 💼 Open to **internships and junior backend roles**
-
-## 🚀 Featured projects
+## Projects
 
 <table>
 <tr>
@@ -24,10 +18,10 @@ I build backend systems in **C# and ASP.NET Core** that stay correct under concu
 
 ### [PathLens](https://github.com/Ommmarr111/PathLens)
 
-Shows whether a slow request is the app, the database or the network. Team of 5; I lead the back end.
+Correlates application traces with network metrics to locate the cause of slow requests. Graduation project, team of 5; I lead the back end.
 
-- **26 of 28** injected faults detected
-- **4.5 s** median detection, **0** false alarms
+- **26 of 28** injected faults detected in our lab
+- **4.5 s** median time to detect
 
 `.NET 10` `PostgreSQL` `OpenTelemetry` `Prometheus`
 
@@ -36,10 +30,10 @@ Shows whether a slow request is the app, the database or the network. Team of 5;
 
 ### [Fleet Tracking](https://github.com/Ommmarr111/fleet-tracking)
 
-Takes in live GPS data from vehicles and streams it to a real-time map.
+Ingests vehicle GPS data over HTTP, stores it in PostGIS and streams positions to a live map.
 
-- **2.43 ms** p95 ingest at 500 requests/s
-- **0** points lost in a 20 s Redis outage
+- **2.43 ms** p95 ingest at 500 requests/s on a laptop
+- No points lost in a 20 s Redis outage test
 
 `.NET 10` `PostGIS` `Redis` `SignalR`
 
@@ -50,10 +44,10 @@ Takes in live GPS data from vehicles and streams it to a real-time map.
 
 ### [Notification Gateway](https://github.com/Ommmarr111/notification-gateway)
 
-Email delivery that survives broker and SMTP outages, with retries and dead-letter replay.
+Multi-tenant email service with a transactional outbox, delayed retries and dead-letter replay.
 
-- **1,200 of 1,200** delivered with RabbitMQ down for 20 s
-- **0** lost, **0** duplicates in that run
+- At-least-once delivery, idempotent processing
+- **1,200 of 1,200** delivered in a test with RabbitMQ stopped for 20 s
 
 `.NET 10` `RabbitMQ` `PostgreSQL` `Polly`
 
@@ -62,7 +56,7 @@ Email delivery that survives broker and SMTP outages, with retries and dead-lett
 
 ### [Kunuz Store](https://github.com/Ommmarr111/KunuzStore)
 
-The API behind an Egyptian home goods store: catalogue, orders and admin.
+REST API for an Egyptian home goods store: catalogue, orders and admin.
 
 - Idempotent checkout, prices set by the server
 - **179** test cases, 52 on a real SQL Server
@@ -73,18 +67,18 @@ The API behind an Egyptian home goods store: catalogue, orders and admin.
 </tr>
 </table>
 
-**Also worth a look**
+**Other projects**
 
-- [Gym Management System](https://github.com/Ommmarr111/Gym-Management-System): three race conditions, each fixed a different way
-- [Event Seat Booking](https://github.com/Ommmarr111/EventSeatBooking): Domain-Driven Design with aggregates that enforce their own rules
-- [Forge CLI](https://github.com/Ommmarr111/ForgeCli): scaffolds Clean Architecture Web APIs from the terminal
+- [Gym Management System](https://github.com/Ommmarr111/Gym-Management-System): memberships, payments and attendance API with race-safe writes
+- [Event Seat Booking](https://github.com/Ommmarr111/EventSeatBooking): seat reservation modelled with Domain-Driven Design
+- [Forge CLI](https://github.com/Ommmarr111/ForgeCli): scaffolds Clean Architecture Web API projects
 
-## 🌍 Open source
+## Open source
 
 **[Ocelot #2414](https://github.com/ThreeMammals/Ocelot/pull/2414)** · merged<br>
 Fixed a bug in the .NET API gateway that silently dropped authorization claim keys shaped like URLs, and added regression tests.
 
-## 🛠️ Tech stack
+## Stack
 
 ![C#](https://img.shields.io/badge/C%23-68217a?style=flat-square)
 ![.NET](https://img.shields.io/badge/.NET-512bd4?style=flat-square)
@@ -98,17 +92,17 @@ Fixed a bug in the .NET API gateway that silently dropped authorization claim ke
 ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088ff?style=flat-square&logo=githubactions&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-333333?style=flat-square&logo=linux&logoColor=white)
 
-| Area | What I use |
+| Area | Tools and patterns |
 | :--- | :--- |
 | **Backend** | ASP.NET Core, EF Core, SignalR, Hangfire |
 | **Reliability** | Transactional outbox, idempotency, circuit breakers, backpressure |
 | **Design** | Clean Architecture, DDD, concurrency control, JWT and RBAC |
-| **Testing** | xUnit, Testcontainers, k6 load tests, failure testing |
+| **Testing** | xUnit, Testcontainers, k6 |
 
 <br>
 
 <details>
-<summary><b>⚡ Hardware and RF projects from my degree</b></summary>
+<summary><b>Hardware and RF coursework</b></summary>
 
 <br>
 

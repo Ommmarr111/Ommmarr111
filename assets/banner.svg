@@ -14,7 +14,7 @@
     <text x="64" y="132" font-size="68" font-weight="700" fill="#ffffff">Omar Ahmed</text>
     <rect x="66" y="156" width="72" height="5" rx="2.5" fill="url(#line)"/>
     <text x="64" y="206" font-size="34" font-weight="600" fill="#c4b5fd">Backend Engineer · .NET</text>
-    <text x="64" y="248" font-size="26" fill="#b6c0cd">APIs that stay correct when things fail</text>
+    <text x="64" y="248" font-size="26" fill="#b6c0cd">ASP.NET Core, PostgreSQL, Redis, RabbitMQ</text>
   </g>
   <g fill="none" stroke="#5b5494" stroke-width="2">
     <path d="M772 150H856M920 150L990 82M920 150H990M920 150L990 218M1054 82L1112 150M1054 150H1096M1054 218L1112 150"/>
