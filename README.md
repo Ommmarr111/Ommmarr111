@@ -1,114 +1,72 @@
-<div align="center">
+# Omar Ahmed
 
-<img src="./assets/banner.svg" alt="Omar Ahmed, Backend Engineer (.NET)" width="100%">
+**Backend Engineer (.NET) · ECE Senior**
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-6d4aff?style=for-the-badge&logo=vercel&logoColor=white)](https://omarahmed-beta.vercel.app/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0a66c2?style=for-the-badge)](https://linkedin.com/in/omarahmed111)
-[![Email](https://img.shields.io/badge/Email-1f2937?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ommmarr111@gmail.com)
+I build backend systems with **C#, .NET, and ASP.NET Core Web API** where correctness and reliability aren't optional — focusing on high-throughput pipelines, event-driven messaging, transactional consistency, concurrency control, caching, and resilience under failure. I design around invariants first, choose mechanisms second, and benchmark real trade-offs directly in my repositories.
 
-</div>
+[Portfolio](https://omarahmed-beta.vercel.app/) · [LinkedIn](https://linkedin.com/in/omarahmed111) · [Email](mailto:ommmarr111@gmail.com)
 
-I work on backend systems in **C# and ASP.NET Core**, mainly concurrency, messaging and failure handling. Electronics & Communication Engineering, Fayoum University, class of 2027. Available for backend roles and internships.
+---
 
-## Projects
+### Selected Work
 
-<table>
-<tr>
-<td width="50%" valign="top">
+#### [PathLens — Network-Aware Observability Platform](https://github.com/Ommmarr111/PathLens)
+*Graduation project (team of 5, back-end lead) that correlates application traces with network metrics, built with `.NET 10`, PostgreSQL, OpenTelemetry, Tempo, Prometheus, and React.*
+- **Root Cause Analysis:** Maps traces and network telemetry onto one topology graph, opens incidents automatically, and ranks the likely cause across application, database, and network.
+- **Measured Evaluation:** Detected `26 of 28` faults injected into a containerized network lab with a `4.5 s` median detection time; the rule-based analysis ranked the correct component first in all 26 detected cases ([results and limitations](https://github.com/Ommmarr111/PathLens/blob/main/docs/evaluation/phase2-results/README.md)).
 
-### [PathLens](https://github.com/Ommmarr111/PathLens)
+#### [Real-Time Fleet Tracking Backend](https://github.com/Ommmarr111/fleet-tracking)
+*High-throughput `.NET 10` ingestion and real-time WebSocket fan-out backend built with PostgreSQL, Redis, and SignalR.*
+- **Ingestion & Backpressure:** Decoupled two-channel pipeline using bounded `System.Threading.Channels` and binary bulk writes into daily partitioned PostgreSQL tables — sustaining `500 req/s` at `2.43 ms p95` (`0%` errors) and absorbing `20,000 points/s` bursts with `0%` data loss via retryable `503` backpressure.
+- **Fault Tolerance & Exactly-Once History:** Transactional batch claiming guarantees duplicate-free persistence; a `100 ms` timeout and fail-fast circuit breaker around Redis keep ingest latency at `2.22 ms p95` with zero lost points during a 20-second Redis outage.
+- **Real-Time Fan-Out:** SignalR with a Redis backplane, `500 ms` group coalescing (`479 ms p95` across 50 clients), gap-free reconnect snapshots (`<=50 ms`, `0/200` stale vehicles), and 57 container-backed integration tests.
 
-Correlates application traces with network metrics to locate the cause of slow requests. Graduation project, team of 5; I lead the back end.
+#### [Event-Driven Notification Gateway](https://github.com/Ommmarr111/notification-gateway)
+*Reliable multi-channel notification platform (Email, SMS, Push, Webhooks) built with `.NET 10`, PostgreSQL, RabbitMQ, and Redis.*
+- **Guaranteed Delivery:** Uses Clean Architecture, DDD, the Transactional Outbox pattern (`FOR UPDATE SKIP LOCKED` relay to RabbitMQ), and Redis idempotency keys to prevent lost or duplicated messages.
+- **Resilience & Observability:** Per-provider Polly retries and circuit breakers, Redis rate limiting, Dead-Letter Queue (DLQ) replay endpoints, and end-to-end OpenTelemetry distributed tracing verified with Testcontainers and chaos load tooling.
 
-- **26 of 28** injected faults detected in our lab
-- **4.5 s** median time to detect
+#### [Kunuz Store API](https://github.com/Ommmarr111/KunuzStore)
+*`.NET 10` e-commerce REST API for an Egyptian home goods store, built with Clean Architecture, EF Core, and SQL Server.*
+- **Order Integrity:** Server-side pricing, idempotent checkout backed by a filtered unique index, and `RowVersion` optimistic concurrency on order status changes.
+- **Security & Testing:** JWT admin authentication, per-client rate limiting, and upload validation by file signature; `179` test cases, including `52` integration tests against SQL Server with Testcontainers.
 
-`.NET 10` `PostgreSQL` `OpenTelemetry` `Prometheus`
+#### [Gym Management System](https://github.com/Ommmarr111/Gym-Management-System)
+*Production-grade `.NET 9` Web API for managing gyms, memberships, subscriptions, payments, and attendance.*
+- **Concurrency & Auth:** Enforces capacity limits under `SERIALIZABLE` isolation; executes refresh-token rotation as a single atomic conditional update with hashed token storage, reuse detection, and full session revocation.
+- **Caching & API Evolution:** Implements `Cache-Aside` with explicit write-path invalidation (dropping cold reads from `>100 ms` to single-digit ms), graceful Redis fallback, Hangfire jobs, and side-by-side `v1`/`v2` API versioning.
 
-</td>
-<td width="50%" valign="top">
+---
 
-### [Fleet Tracking](https://github.com/Ommmarr111/fleet-tracking)
+### Open Source & Tools
 
-Ingests vehicle GPS data over HTTP, stores it in PostGIS and streams positions to a live map.
+- **[ThreeMammals/Ocelot — PR #2414 (Merged)](https://github.com/ThreeMammals/Ocelot/pull/2414)** — Diagnosed and fixed a bug where `ConfigurationBinder` silently dropped URL-shaped `RouteClaimsRequirement` keys using `IPostConfigureOptions<FileConfiguration>`, adding regression tests.
+- **[Event Seat Booking](https://github.com/Ommmarr111/EventSeatBooking)** — Tactical DDD reservation model enforcing strict aggregate invariants, cross-aggregate Domain Services, and success-only domain events.
+- **[Forge CLI](https://github.com/Ommmarr111/ForgeCli)** — Global `.NET` CLI tool that scaffolds Clean Architecture Web API solutions and per-entity starter files.
 
-- **2.43 ms** p95 ingest at 500 requests/s on a laptop
-- No points lost in a 20 s Redis outage test
+---
 
-`.NET 10` `PostGIS` `Redis` `SignalR`
+### Core Stack
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### [Notification Gateway](https://github.com/Ommmarr111/notification-gateway)
-
-Multi-tenant email service with a transactional outbox, delayed retries and dead-letter replay.
-
-- At-least-once delivery, idempotent processing
-- **1,200 of 1,200** delivered in a test with RabbitMQ stopped for 20 s
-
-`.NET 10` `RabbitMQ` `PostgreSQL` `Polly`
-
-</td>
-<td width="50%" valign="top">
-
-### [Kunuz Store](https://github.com/Ommmarr111/KunuzStore)
-
-REST API for an Egyptian home goods store: catalogue, orders and admin.
-
-- Idempotent checkout, prices set by the server
-- **179** test cases, 52 on a real SQL Server
-
-`.NET 10` `EF Core` `SQL Server` `Docker`
-
-</td>
-</tr>
-</table>
-
-**Other projects**
-
-- [Gym Management System](https://github.com/Ommmarr111/Gym-Management-System): memberships, payments and attendance API with race-safe writes
-- [Event Seat Booking](https://github.com/Ommmarr111/EventSeatBooking): seat reservation modelled with Domain-Driven Design
-- [Forge CLI](https://github.com/Ommmarr111/ForgeCli): scaffolds Clean Architecture Web API projects
-
-## Open source
-
-**[Ocelot #2414](https://github.com/ThreeMammals/Ocelot/pull/2414)** · merged<br>
-Fixed a bug in the .NET API gateway that silently dropped authorization claim keys shaped like URLs, and added regression tests.
-
-## Stack
-
-![C#](https://img.shields.io/badge/C%23-68217a?style=flat-square)
-![.NET](https://img.shields.io/badge/.NET-512bd4?style=flat-square)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169e1?style=flat-square&logo=postgresql&logoColor=white)
-![SQL Server](https://img.shields.io/badge/SQL%20Server-a91d22?style=flat-square)
-![Redis](https://img.shields.io/badge/Redis-c6302b?style=flat-square&logo=redis&logoColor=white)
-![RabbitMQ](https://img.shields.io/badge/RabbitMQ-d95300?style=flat-square&logo=rabbitmq&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-1d63ed?style=flat-square&logo=docker&logoColor=white)
-![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-425cc7?style=flat-square&logo=opentelemetry&logoColor=white)
-![Prometheus](https://img.shields.io/badge/Prometheus-c9461f?style=flat-square&logo=prometheus&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088ff?style=flat-square&logo=githubactions&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-333333?style=flat-square&logo=linux&logoColor=white)
-
-| Area | Tools and patterns |
+| Layer | Technologies & Practices |
 | :--- | :--- |
-| **Backend** | ASP.NET Core, EF Core, SignalR, Hangfire |
-| **Reliability** | Transactional outbox, idempotency, circuit breakers, backpressure |
-| **Design** | Clean Architecture, DDD, concurrency control, JWT and RBAC |
-| **Testing** | xUnit, Testcontainers, k6 |
+| **Runtime & APIs** | `C#` · `.NET 10 / 9` · `ASP.NET Core Web API` · `REST` · `SignalR` · `API Versioning` |
+| **Data & Caching** | `PostgreSQL` · `SQL Server` · `Entity Framework Core` · `Redis` (`Caching`, `Pub/Sub Backplane`, `Rate Limiting`) |
+| **Messaging & Resilience** | `RabbitMQ` · `Transactional Outbox` · `Idempotency` · `Retries & Circuit Breakers (Polly)` · `Backpressure` · `Hangfire` |
+| **Architecture & Security** | `Clean Architecture` · `Domain-Driven Design (DDD)` · `JWT & Refresh Token Rotation` · `RBAC` · `Concurrency & Isolation Levels` |
+| **Testing & Operations** | `xUnit` · `Testcontainers` · `OpenTelemetry` · `Serilog` · `Load Testing` · `Docker` · `GitHub Actions` · `Linux` |
 
-<br>
+---
 
-<details>
-<summary><b>Hardware and RF coursework</b></summary>
+### Under the Abstractions
 
-<br>
+Hardware and low-level engineering foundations from my ECE coursework:
 
-- [32-bit Pipelined MIPS Processor](https://github.com/Ommmarr111/32-bit-Pipelined-MIPS-Processor): 5-stage pipeline with forwarding and hazard detection (team)
-- [8086 Magnitude Comparator](https://github.com/Ommmarr111/8086-Microprocessor-Based-Magnitude-Comparator): Intel 8086 with an 8255 peripheral interface
-- [Wilkinson Power Divider](https://github.com/Ommmarr111/Wilkinson-Power-Divider): 2.45 GHz microstrip design in Keysight ADS (team)
-- [Microstrip Patch Antenna](https://github.com/Ommmarr111/Microstrip-Patch-Antenna-Design): 5 GHz design in CST Studio (team)
+- **[32-bit Pipelined MIPS Processor](https://github.com/Ommmarr111/32-bit-Pipelined-MIPS-Processor)** — Single-cycle and 5-stage pipelined datapaths with hazard detection, built and simulated in Logisim.
+- **[8086 Magnitude Comparator](https://github.com/Ommmarr111/8086-Microprocessor-Based-Magnitude-Comparator)** — Hardware digital comparator built on the Intel 8086 microprocessor interfaced with an 8255 PPI.
+- **[Wilkinson Power Divider](https://github.com/Ommmarr111/Wilkinson-Power-Divider)** — 2.45 GHz equal-split microstrip power divider on FR4, designed and simulated in Keysight ADS.
+- **[Microstrip Patch Antenna](https://github.com/Ommmarr111/Microstrip-Patch-Antenna-Design)** — 5 GHz inset-fed microstrip patch antenna design and RF simulation.
 
-</details>
+---
+
+<sub>Open to backend engineering conversations — reach out via [LinkedIn](https://linkedin.com/in/omarahmed111), [Portfolio](https://omarahmed-beta.vercel.app/), or [ommmarr111@gmail.com](mailto:ommmarr111@gmail.com).</sub>
