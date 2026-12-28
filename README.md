@@ -4,7 +4,7 @@
 
 I build backend systems with **C#, .NET, and ASP.NET Core Web API** where correctness and reliability aren't optional — focusing on high-throughput pipelines, event-driven messaging, transactional consistency, concurrency control, caching, and resilience under failure. I design around invariants first, choose mechanisms second, and benchmark real trade-offs directly in my repositories.
 
-[Portfolio](https://omarahmed-beta.vercel.app/) · [LinkedIn](https://linkedin.com/in/omarahmed111) · [Email](mailto:ommmarr111@gmail.com)
+[Portfolio](https://ommmarr111.github.io/) · [LinkedIn](https://linkedin.com/in/omarahmed111) · [Email](mailto:ommmarr111@gmail.com)
 
 ---
 
@@ -69,4 +69,4 @@ Hardware and low-level engineering foundations from my ECE coursework:
 
 ---
 
-<sub>Open to backend engineering conversations — reach out via [LinkedIn](https://linkedin.com/in/omarahmed111), [Portfolio](https://omarahmed-beta.vercel.app/), or [ommmarr111@gmail.com](mailto:ommmarr111@gmail.com).</sub>
+<sub>Open to backend engineering conversations — reach out via [LinkedIn](https://linkedin.com/in/omarahmed111), [Portfolio](https://ommmarr111.github.io/), or [ommmarr111@gmail.com](mailto:ommmarr111@gmail.com).</sub>
