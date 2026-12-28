@@ -1,78 +1,120 @@
-# Omar Ahmed
+<div align="center">
 
-**Backend Engineer (.NET) · Electronics & Communication Engineering senior at Fayoum University, Egypt**
+<img src="./assets/banner.svg" alt="Omar Ahmed, Backend Engineer (.NET)" width="100%">
 
-I build backend systems in **C# and ASP.NET Core** that stay correct under concurrent requests, retries and failing dependencies. I start from the rules the system must never break, pick the simplest mechanism that enforces them, then measure the result and write down the trade-offs in the repo.
+[![Portfolio](https://img.shields.io/badge/Portfolio-6d4aff?style=for-the-badge&logo=vercel&logoColor=white)](https://omarahmed-beta.vercel.app/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0a66c2?style=for-the-badge)](https://linkedin.com/in/omarahmed111)
+[![Email](https://img.shields.io/badge/Email-1f2937?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ommmarr111@gmail.com)
 
-**Looking for an internship or junior backend role.** I graduate in June 2027.
+</div>
 
-[Portfolio](https://omarahmed-beta.vercel.app/) · [LinkedIn](https://linkedin.com/in/omarahmed111) · [Email](mailto:ommmarr111@gmail.com)
+## 👋 About me
 
----
+I build backend systems in **C# and ASP.NET Core** that stay correct under concurrent requests, retries and outages. I test them by breaking things on purpose, and publish the results.
 
-## Selected work
+- 🎓 Electronics & Communication Engineering senior at Fayoum University, graduating June 2027
+- 🔭 Leading the back end of **PathLens**, my graduation project
+- 💼 Open to **internships and junior backend roles**
 
-### [PathLens](https://github.com/Ommmarr111/PathLens): is it the app, the database or the network?
-*Graduation project, team of 5. I lead the back end and integration.*<br>
-`.NET 10` `PostgreSQL` `OpenTelemetry` `Tempo` `Prometheus` `React` `Docker`
+## 🚀 Featured projects
 
-- Puts application traces and network metrics on one topology map, opens an incident when something slows down, and ranks the likely causes.
-- We tested it by injecting **28 faults** into our own network lab: **26 detected**, **4.5 s** median time to detect, **0 false alarms**. The rule-based analysis named the right component first in all 26 detected cases.
-- The [evaluation report](https://github.com/Ommmarr111/PathLens/blob/main/docs/evaluation/phase2-results/README.md) also covers the two misses and what the results do not prove.
+<table>
+<tr>
+<td width="50%" valign="top">
 
-### [Fleet Tracking](https://github.com/Ommmarr111/fleet-tracking): real-time GPS ingestion
-`.NET 10` `PostgreSQL/PostGIS` `Redis` `SignalR` `k6`
+### [PathLens](https://github.com/Ommmarr111/PathLens)
 
-- **2.43 ms p95** ingest latency at 500 requests/s for 2 minutes with 0 errors, with the API, databases and load generator sharing one 4-core laptop.
-- Kept accepting data through a 20-second Redis freeze (**2.22 ms p95, 0 points lost**), using a 100 ms timeout and a circuit breaker.
-- Bounded channels separate storage from the live map. When the database falls behind, clients get a retryable `503` and no accepted point was lost in any burst run.
-- Each batch is stored once: its ID is claimed in the same transaction as the binary `COPY`. Covered by 57 integration tests on real containers.
+Shows whether a slow request is the app, the database or the network. Team of 5; I lead the back end.
 
-### [Notification Gateway](https://github.com/Ommmarr111/notification-gateway): email delivery that survives outages
-`.NET 10` `PostgreSQL` `RabbitMQ` `Redis` `Polly` `OpenTelemetry`
+- **26 of 28** injected faults detected
+- **4.5 s** median detection, **0** false alarms
 
-- **1,200 accepted, 1,200 delivered, 0 duplicates** with RabbitMQ stopped for 20 seconds mid-run. The API never stopped accepting requests.
-- Transactional outbox, publisher confirms and an inbox check give at-least-once delivery with idempotent processing.
-- Retries with backoff and jitter, a circuit breaker in front of SMTP, dead-letter replay, per-tenant rate limits, and one trace from the HTTP request to the sent email.
+`.NET 10` `PostgreSQL` `OpenTelemetry` `Prometheus`
 
-### [Kunuz Store](https://github.com/Ommmarr111/KunuzStore): the API behind an Egyptian home goods store
-`.NET 10` `EF Core` `SQL Server` `JWT` `Testcontainers` `Docker`
+</td>
+<td width="50%" valign="top">
 
-- Clients send product IDs and quantities, never prices. Totals always come from the database.
-- Double-clicks and lost responses cannot create a second order: idempotency keys are backed by a unique index, and racing requests all get the same order back.
-- `RowVersion` turns conflicting admin edits into a `409`. **179 test cases**, 52 of them against a real SQL Server.
+### [Fleet Tracking](https://github.com/Ommmarr111/fleet-tracking)
 
-### [Gym Management System](https://github.com/Ommmarr111/Gym-Management-System): three race conditions, three different fixes
-`.NET 9` `EF Core` `SQL Server` `Redis` `Hangfire` `GitHub Actions`
+Takes in live GPS data from vehicles and streams it to a real-time map.
 
-- An explicit transaction for subscription and payment, an atomic conditional update for refresh-token rotation, and `Serializable` isolation for gym capacity.
-- Refresh tokens are stored hashed and used once. Reusing one revokes every session for that user.
+- **2.43 ms** p95 ingest at 500 requests/s
+- **0** points lost in a 20 s Redis outage
 
----
+`.NET 10` `PostGIS` `Redis` `SignalR`
 
-## Open source
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
-**[Ocelot #2414](https://github.com/ThreeMammals/Ocelot/pull/2414)** (merged): the .NET API gateway silently dropped authorization claim keys that looked like URLs, because `ConfigurationBinder` treats `:` as a separator. I traced the cause, wrote the fix and added regression tests.
+### [Notification Gateway](https://github.com/Ommmarr111/notification-gateway)
 
-## Smaller projects
+Email delivery that survives broker and SMTP outages, with retries and dead-letter replay.
 
-- **[Event Seat Booking](https://github.com/Ommmarr111/EventSeatBooking)**: Domain-Driven Design example where the aggregates enforce their own rules.
-- **[Forge CLI](https://github.com/Ommmarr111/ForgeCli)**: .NET tool that scaffolds Clean Architecture Web APIs and per-entity files.
+- **1,200 of 1,200** delivered with RabbitMQ down for 20 s
+- **0** lost, **0** duplicates in that run
 
-## Tech stack
+`.NET 10` `RabbitMQ` `PostgreSQL` `Polly`
 
-| Area | Tools and practices |
+</td>
+<td width="50%" valign="top">
+
+### [Kunuz Store](https://github.com/Ommmarr111/KunuzStore)
+
+The API behind an Egyptian home goods store: catalogue, orders and admin.
+
+- Idempotent checkout, prices set by the server
+- **179** test cases, 52 on a real SQL Server
+
+`.NET 10` `EF Core` `SQL Server` `Docker`
+
+</td>
+</tr>
+</table>
+
+**Also worth a look**
+
+- [Gym Management System](https://github.com/Ommmarr111/Gym-Management-System): three race conditions, each fixed a different way
+- [Event Seat Booking](https://github.com/Ommmarr111/EventSeatBooking): Domain-Driven Design with aggregates that enforce their own rules
+- [Forge CLI](https://github.com/Ommmarr111/ForgeCli): scaffolds Clean Architecture Web APIs from the terminal
+
+## 🌍 Open source
+
+**[Ocelot #2414](https://github.com/ThreeMammals/Ocelot/pull/2414)** · merged<br>
+Fixed a bug in the .NET API gateway that silently dropped authorization claim keys shaped like URLs, and added regression tests.
+
+## 🛠️ Tech stack
+
+![C#](https://img.shields.io/badge/C%23-68217a?style=flat-square)
+![.NET](https://img.shields.io/badge/.NET-512bd4?style=flat-square)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169e1?style=flat-square&logo=postgresql&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-a91d22?style=flat-square)
+![Redis](https://img.shields.io/badge/Redis-c6302b?style=flat-square&logo=redis&logoColor=white)
+![RabbitMQ](https://img.shields.io/badge/RabbitMQ-d95300?style=flat-square&logo=rabbitmq&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-1d63ed?style=flat-square&logo=docker&logoColor=white)
+![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-425cc7?style=flat-square&logo=opentelemetry&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus-c9461f?style=flat-square&logo=prometheus&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088ff?style=flat-square&logo=githubactions&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-333333?style=flat-square&logo=linux&logoColor=white)
+
+| Area | What I use |
 | :--- | :--- |
-| **APIs** | C#, .NET 9/10, ASP.NET Core, SignalR, FluentValidation |
-| **Data** | PostgreSQL, PostGIS, SQL Server, EF Core, Redis |
-| **Messaging and reliability** | RabbitMQ, transactional outbox, idempotency, Polly, backpressure, Hangfire |
-| **Design and security** | Clean Architecture, DDD, concurrency control, JWT with refresh-token rotation, RBAC |
-| **Testing and operations** | xUnit, Testcontainers, k6, OpenTelemetry, Prometheus, Serilog, Docker, GitHub Actions, Linux |
+| **Backend** | ASP.NET Core, EF Core, SignalR, Hangfire |
+| **Reliability** | Transactional outbox, idempotency, circuit breakers, backpressure |
+| **Design** | Clean Architecture, DDD, concurrency control, JWT and RBAC |
+| **Testing** | xUnit, Testcontainers, k6 load tests, failure testing |
 
-## Closer to the hardware
+<br>
 
-University projects from my engineering degree, most of them done in teams:
+<details>
+<summary><b>⚡ Hardware and RF projects from my degree</b></summary>
 
-- **[32-bit Pipelined MIPS Processor](https://github.com/Ommmarr111/32-bit-Pipelined-MIPS-Processor)**: single-cycle and 5-stage designs with forwarding and hazard detection, in Logisim.
-- **[8086 Magnitude Comparator](https://github.com/Ommmarr111/8086-Microprocessor-Based-Magnitude-Comparator)**: Intel 8086 with an 8255 peripheral interface.
-- **[Wilkinson Power Divider](https://github.com/Ommmarr111/Wilkinson-Power-Divider)** (2.45 GHz) and **[Microstrip Patch Antenna](https://github.com/Ommmarr111/Microstrip-Patch-Antenna-Design)** (5 GHz): RF design and simulation.
+<br>
+
+- [32-bit Pipelined MIPS Processor](https://github.com/Ommmarr111/32-bit-Pipelined-MIPS-Processor): 5-stage pipeline with forwarding and hazard detection (team)
+- [8086 Magnitude Comparator](https://github.com/Ommmarr111/8086-Microprocessor-Based-Magnitude-Comparator): Intel 8086 with an 8255 peripheral interface
+- [Wilkinson Power Divider](https://github.com/Ommmarr111/Wilkinson-Power-Divider): 2.45 GHz microstrip design in Keysight ADS (team)
+- [Microstrip Patch Antenna](https://github.com/Ommmarr111/Microstrip-Patch-Antenna-Design): 5 GHz design in CST Studio (team)
+
+</details>
