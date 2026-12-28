@@ -17,14 +17,14 @@ I build backend systems with **C#, .NET, and ASP.NET Core Web API** where correc
 
 #### [Real-Time Fleet Tracking Backend](https://github.com/Ommmarr111/fleet-tracking)
 *High-throughput `.NET 10` ingestion and real-time WebSocket fan-out backend built with PostgreSQL, Redis, and SignalR.*
-- **Ingestion & Backpressure:** Decoupled two-channel pipeline using bounded `System.Threading.Channels` and binary bulk writes into daily partitioned PostgreSQL tables — sustaining `500 req/s` at `2.43 ms p95` (`0%` errors) and absorbing `20,000 points/s` bursts with `0%` data loss via retryable `503` backpressure.
+- **Ingestion & Backpressure:** Decoupled two-channel pipeline using bounded `System.Threading.Channels` and binary bulk writes into daily partitioned PostgreSQL tables — sustaining `500 req/s` at `2.43 ms p95` (`0%` errors) and rejecting overload with retryable `503` responses in bursts of up to `20,000 points/s`, with no accepted points lost.
 - **Fault Tolerance & Exactly-Once History:** Transactional batch claiming guarantees duplicate-free persistence; a `100 ms` timeout and fail-fast circuit breaker around Redis keep ingest latency at `2.22 ms p95` with zero lost points during a 20-second Redis outage.
 - **Real-Time Fan-Out:** SignalR with a Redis backplane, `500 ms` group coalescing (`479 ms p95` across 50 clients), gap-free reconnect snapshots (`<=50 ms`, `0/200` stale vehicles), and 57 container-backed integration tests.
 
 #### [Event-Driven Notification Gateway](https://github.com/Ommmarr111/notification-gateway)
-*Reliable multi-channel notification platform (Email, SMS, Push, Webhooks) built with `.NET 10`, PostgreSQL, RabbitMQ, and Redis.*
-- **Guaranteed Delivery:** Uses Clean Architecture, DDD, the Transactional Outbox pattern (`FOR UPDATE SKIP LOCKED` relay to RabbitMQ), and Redis idempotency keys to prevent lost or duplicated messages.
-- **Resilience & Observability:** Per-provider Polly retries and circuit breakers, Redis rate limiting, Dead-Letter Queue (DLQ) replay endpoints, and end-to-end OpenTelemetry distributed tracing verified with Testcontainers and chaos load tooling.
+*Multi-tenant email notification platform built with `.NET 10`, PostgreSQL, RabbitMQ, and Redis.*
+- **At-Least-Once Delivery:** Uses Clean Architecture, DDD, the Transactional Outbox pattern (`FOR UPDATE SKIP LOCKED` relay to RabbitMQ), and PostgreSQL-backed idempotency keys with consumer-side deduplication.
+- **Resilience & Observability:** Delayed RabbitMQ retries, a Polly circuit breaker around SMTP, Redis rate limiting, Dead-Letter Queue (DLQ) replay endpoints, and end-to-end OpenTelemetry distributed tracing verified with Testcontainers and chaos load tooling.
 
 #### [Kunuz Store API](https://github.com/Ommmarr111/KunuzStore)
 *`.NET 10` e-commerce REST API for an Egyptian home goods store, built with Clean Architecture, EF Core, and SQL Server.*
@@ -32,7 +32,7 @@ I build backend systems with **C#, .NET, and ASP.NET Core Web API** where correc
 - **Security & Testing:** JWT admin authentication, per-client rate limiting, and upload validation by file signature; `179` test cases, including `52` integration tests against SQL Server with Testcontainers.
 
 #### [Gym Management System](https://github.com/Ommmarr111/Gym-Management-System)
-*Production-grade `.NET 9` Web API for managing gyms, memberships, subscriptions, payments, and attendance.*
+*`.NET 9` Web API for managing gyms, memberships, subscriptions, payments, and attendance.*
 - **Concurrency & Auth:** Enforces capacity limits under `SERIALIZABLE` isolation; executes refresh-token rotation as a single atomic conditional update with hashed token storage, reuse detection, and full session revocation.
 - **Caching & API Evolution:** Implements `Cache-Aside` with explicit write-path invalidation (dropping cold reads from `>100 ms` to single-digit ms), graceful Redis fallback, Hangfire jobs, and side-by-side `v1`/`v2` API versioning.
 
